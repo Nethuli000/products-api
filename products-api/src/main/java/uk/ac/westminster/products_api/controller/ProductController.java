@@ -1,6 +1,9 @@
-package uk.ac.westminster.products_api;
+package uk.ac.westminster.products_api.controller;
 
 import org.springframework.web.bind.annotation.*;
+import uk.ac.westminster.products_api.model.Product;
+import uk.ac.westminster.products_api.service.ProductService;
+
 import java.util.List;
 
 @RestController
@@ -14,12 +17,12 @@ public class ProductController {
 
     @GetMapping("/products")
     public List<Product> getAllProducts() {
-        return productService.getAllProducts();
+        return productService.findAll();
     }
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.findById(id);
     }
 
     @PostMapping("/products")
