@@ -2,20 +2,24 @@ package uk.ac.westminster.products_api.model;
 
 public class DigitalProduct extends Product implements Discountable {
 
+    private double discountRate = 0.0;
     private double discountedPrice;
     private String downloadUrl;
     private double fileSizeMB;
 
     @Override
     public void applyDiscount(double rate) {
-        discountedPrice = getPrice() * (1 - rate);
+        if (rate < 0 || rate > 1) {
+            throw new IllegalArgumentException("Invalid discount rate");
+        }
+
+        this.discountRate = rate;
     }
 
     @Override
     public double getDiscountedPrice() {
-        return discountedPrice;
+        return getPrice() * (1 - discountRate);
     }
-
 
     public DigitalProduct(){
         super();

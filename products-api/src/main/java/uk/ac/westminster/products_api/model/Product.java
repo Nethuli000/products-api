@@ -13,13 +13,13 @@ public abstract class Product {
         this.price = price;
     }
 
-    public Product(){
+    public Product() {
 
     }
 
     public abstract String getSummary();
 
-    public Long getId(){
+    public Long getId() {
         return id;
     }
 
@@ -40,6 +40,10 @@ public abstract class Product {
     }
 
     public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
+
         this.price = price;
     }
 }
